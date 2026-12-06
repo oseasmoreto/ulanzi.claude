@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"><title>Claude Code</title>
+  <link rel="stylesheet" href="../libs/css/uspi.css">
+</head>
+<body>
+  <div class="uspi-wrapper">
+    <form id="property-inspector">
+      <div class="uspi-item"><div class="uspi-item-label">Animação do ícone</div>
+        <select class="uspi-item-value select" name="iconMode">
+          <option value="gif">GIF (recomendado)</option>
+          <option value="gifuri">GIF (data URI) — se o GIF não animar</option>
+          <option value="png">PNG por quadro — se nenhum GIF funcionar</option>
+        </select></div>
+      <div class="uspi-item"><div class="uspi-item-label">Modo demo (sem o Claude Code)</div>
+        <input type="checkbox" class="uspi-item-value" name="demo" value="1"></div>
+      <div class="uspi-item"><div class="uspi-item-label">Dica</div>
+        <div class="uspi-item-value">Toque no botão para escolher a sessão: automático → 1ª → 2ª → … → automático.</div></div>
+    </form>
+  </div>
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script>
+    const FORM = '#property-inspector';
+    $UD.connect('com.ulanzi.ulanzistudio.claude.status');
+    const restore = (m) => Utils.setFormValue(m.param || {}, FORM);
+    $UD.onAdd(restore); $UD.onParamFromApp(restore);
+    let t; document.getElementById('property-inspector').addEventListener('change', () => {
+      clearTimeout(t); t = setTimeout(() => $UD.sendParamFromPlugin(Utils.getFormValue(FORM)), 250);
+    });
+  </script>
+</body>
+</html>

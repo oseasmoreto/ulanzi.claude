@@ -1,0 +1,3 @@
+{ "name": "ulanzi-claude", "version": "0.1.0", "type": "module", "private": true,
+  "scripts": { "start": "node plugin/app.js", "test": "node --test plugin/*.test.js ../bridge/*.test.js" },
+  "dependencies": { "ws": "^8.18.0" } }

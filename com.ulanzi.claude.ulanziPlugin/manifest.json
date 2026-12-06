@@ -1,0 +1,96 @@
+{
+  "Author": "claude.ulanzi",
+  "Name": "Claude Code",
+  "Description": "Monitore o Claude Code: sessão mais urgente, permissões e perguntas pendentes, uso e contexto.",
+  "Icon": "resources/icon.png",
+  "Version": "0.1.0",
+  "Category": "Claude Code",
+  "CategoryIcon": "resources/icon.png",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "UUID": "com.ulanzi.ulanzistudio.claude",
+  "Actions": [
+    {
+      "Name": "Sessão (automática / escolher)",
+      "Icon": "resources/action.png",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/action.png"
+        }
+      ],
+      "Tooltip": "Mostra a sessão do Claude Code mais urgente. Toque para escolher outra sessão; de novo volta ao automático.",
+      "UUID": "com.ulanzi.ulanzistudio.claude.status",
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [],
+      "PropertyInspectorPath": "property-inspector/inspector.html"
+    },
+    {
+      "Name": "Opção (aprovar / responder)",
+      "Icon": "resources/action.png",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/action.png"
+        }
+      ],
+      "Tooltip": "Mostra uma opção do pedido pendente (permissão ou pergunta do Claude). Coloque 5: a 1ª recebe a opção 1, a 2ª a opção 2, na ordem do deck (linha por linha). Toque para escolher.",
+      "UUID": "com.ulanzi.ulanzistudio.claude.option",
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [],
+      "PropertyInspectorPath": "property-inspector/inspector.html"
+    },
+    {
+      "Name": "Métrica (uso / contexto / custo)",
+      "Icon": "resources/action.png",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/action.png"
+        }
+      ],
+      "Tooltip": "Mostra uma métrica do Claude Code: limite 5h, limite 7d, contexto ou custo da sessão. Escolha no painel ao lado.",
+      "UUID": "com.ulanzi.ulanzistudio.claude.metric",
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [],
+      "PropertyInspectorPath": "property-inspector/metric.html"
+    },
+    {
+      "Name": "Focar terminal",
+      "Icon": "resources/action.png",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/action.png"
+        }
+      ],
+      "Tooltip": "Traz o Windows Terminal para a frente (a janela inteira).",
+      "UUID": "com.ulanzi.ulanzistudio.claude.focus",
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [],
+      "PropertyInspectorPath": "property-inspector/inspector.html"
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.11"
+    }
+  ]
+}
